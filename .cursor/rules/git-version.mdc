@@ -1,0 +1,23 @@
+---
+description: 本仓库由助手负责 Git 版本管理：完成后提交并推送，永不提交密钥
+alwaysApply: true
+---
+
+# Git 版本管理
+
+用户已授权助手管理本仓库版本。完成一项可独立理解的改动后，主动 `commit` 并 `push` 到 `origin` 当前分支，不必再问「要不要提交」。
+
+## 必须忽略
+
+永不暂存、提交：`config.yaml`、`.env*`、密钥/证书、`.venv/`、`data/`、`output/`、`*.log`。提交前用 `git status` 核对。
+
+## 提交
+
+- 主分支：`main`
+- 信息用祈使句、说明「为什么」，例如 `Ignore local runtime data in git`
+- 一次提交只包一件事；不要 `--amend` 已推送的 commit，不要 `push --force` 到 `main`
+- 不要改 git config，不要 `--no-verify`
+
+## 远程
+
+已有 `origin` 时不要改 remote、不要另建仓。需要 GitHub 操作时用 `gh`。

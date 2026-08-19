@@ -1,0 +1,137 @@
+# 复制为 config.yaml 后填写 TODO 项。
+timezone: "Asia/Shanghai"
+daily_time: "10:00"
+lookback_hours: 48
+
+llm:
+  base_url: "https://api.deepseek.com"
+  api_key: ""                      # TODO: DeepSeek API Key（英文条目译成中文依赖此项）
+  model: "deepseek-v4-flash"
+  temperature: 0.3
+  timeout: 90
+
+obsidian:
+  vault_path: "D:\\Obsidian\\Vault"
+  radar_dir: "AI-HEADLINE/雷达"
+  deepen_dir: "AI-HEADLINE/深挖"
+
+wechatian:
+  inbox_dir: "Wechatian"
+  outbox_dir: "Wechatian/outbox"
+
+push:
+  channel: "wechatian"             # wechatian | none
+  max_chars: 3600
+
+briefing:
+  max_items: 10
+  max_github: 3
+  max_labs: 4
+  max_media: 3
+
+watch:
+  poll_seconds: 90
+  until: "23:59"
+
+sources:
+  github: true
+  hackernews: true
+  arxiv: false                     # 周末常没稿，需要时再开
+  rss: true
+  labs: true
+  community: true
+  huggingface: true
+
+limits:
+  github: 6
+  hackernews: 8
+  arxiv: 4
+  rss: 32
+  huggingface: 4
+  community: 6
+
+dedup:
+  days: 7                          # 只记住「弃」过的条目
+
+rss_feeds:
+  - name: Cursor Changelog
+    url: https://cursor.com/changelog/rss.xml
+    official: true
+  - name: DeepMind
+    url: https://deepmind.google/blog/rss.xml
+    official: true
+  - name: OpenAI
+    url: https://openai.com/news/rss.xml
+    official: true
+  - name: Google AI
+    url: https://blog.google/technology/ai/rss/
+    official: true
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    official: true
+  - name: 千问博客
+    url: https://qwenlm.github.io/blog/index.xml
+    official: true
+  - name: InfoQ 中文
+    url: https://www.infoq.cn/feed
+    filter: ai_title
+  - name: 36氪
+    url: https://www.36kr.com/feed
+    filter: ai_title
+  - name: 爱范儿
+    url: https://www.ifanr.com/feed
+    filter: ai_title
+  - name: Simon Willison
+    url: https://simonwillison.net/atom/everything/
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    filter: ai_title
+  - name: The Verge AI
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    filter: ai_title
+  - name: 少数派
+    url: https://sspai.com/feed
+    filter: ai_title
+  - name: IT之家
+    url: https://www.ithome.com/rss/
+    filter: ai_title
+  - name: 钛媒体
+    url: https://www.tmtpost.com/rss.xml
+    filter: ai_title
+
+lab_orgs:
+  github:
+    - {org: deepseek-ai, name: DeepSeek}
+    - {org: MoonshotAI, name: Kimi}
+    - {org: QwenLM, name: 千问}
+    - {org: THUDM, name: 智谱}
+    - {org: zai-org, name: 智谱}
+    - {org: MiniMax-AI, name: MiniMax}
+    - {org: modelcontextprotocol, name: MCP}
+    - {org: continuedev, name: Continue}
+    - {org: cline, name: Cline}
+    - {org: Aider-AI, name: Aider}
+    - {org: All-Hands-AI, name: OpenHands}
+    - {org: cursor, name: Cursor}
+    - {org: anysphere, name: Anysphere}
+    - {org: xai-org, name: Grok}
+    - {org: cordiverse, name: Cordis}
+  huggingface:
+    - {org: deepseek-ai, name: DeepSeek}
+    - {org: moonshotai, name: Kimi}
+    - {org: Qwen, name: 千问}
+    - {org: THUDM, name: 智谱}
+    - {org: zai-org, name: 智谱}
+    - {org: MiniMaxAI, name: MiniMax}
+
+watch_repos:
+  - {repo: deepseek-ai/deepseek-harness, name: DeepSeek Harness}
+  - {repo: xai-org/grok-build, name: Grok Build}
+  - {repo: xai-org/plugin-marketplace, name: Grok 插件市场}
+  - {repo: bytedance/trae-agent, name: Trae}
+  - {repo: Tencent/workbuddy-bench, name: WorkBuddy}
+  - {repo: cursor/plugins, name: Cursor Plugins}
+
+github_topics:
+  - {topic: dsh-plugin, name: DeepSeek Harness 插件, min_stars: 20, priority: true}
+  - {topic: cursor-plugin, name: Cursor 插件, min_stars: 5, priority: true}
